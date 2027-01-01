@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Autonomous compressor",
+    "description": "Model-driven context compression: two-step compress_context writes a native checkpoint; supports fork-style undo, floor extraction, and status.",
+    "detail": "docs/DETAIL.md"
+  }
+}
