@@ -1,9 +1,9 @@
 {
-  "name": "dsh-compact-tool",
+  "name": "@local/dsh-compact-tool",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "上下文压缩工具：compress_context 两步式写入原生 checkpoint，支持分叉式撤回、按楼层取回原文与状态查看。",
+  "description": "上下文压缩工具：compress_context 两步式写入原生 checkpoint，支持副本式撤回、按楼层取回原文与状态查看。",
   "exports": {
     ".": "./index.js",
     "./package.json": "./package.json",
@@ -34,8 +34,5 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
-  },
-  "dependencies": {
-    "zod": "^3.25.76"
   }
 }
