@@ -53,36 +53,12 @@ window.__ModuleLoader__.load({
       }
       return h('div', { style: box }, kids)
     }
-    function SettingsPage() {
-      const page = { maxWidth: 720, padding: '4px 2px', color: 'var(--dsw-alias-label-primary)', fontSize: 13, lineHeight: 1.75 }
-      const h2 = { fontSize: 14, fontWeight: 600, margin: '16px 0 6px' }
-      const item = { margin: '2px 0' }
-      const code = { fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', fontSize: 12 }
-      return h('div', { style: page },
-        h('div', { style: muted }, '模型自主压缩上下文：compress_context 两步式写入原生 checkpoint；支持撤回（副本式恢复）、按楼层取回原文、查看状态。'),
-        h('div', { style: h2 }, '工具'),
-        h('div', { style: item }, h('span', { style: code }, 'compress_context'), '：两步式。先只传 through_floor 拿 guide + 楼层清单（不写入）；按规范写好 overview + floor_notes 后再调一次才写入。'),
-        h('div', { style: item }, h('span', { style: code }, 'undo_compression'), '：分叉式撤回——从压缩点之前的日志边界分叉出一个新会话（上下文前缀与压缩前逐字一致，可命中旧缓存）；不重灌原文、不花 token，原会话保持压缩态。'),
-        h('div', { style: item }, h('span', { style: code }, 'extract_floors'), '：按楼层号从归档取回原文（只读），支持 keyword / save / max_chars。'),
-        h('div', { style: item }, h('span', { style: code }, 'compression_status'), '：查看修订列表、生效 rev、楼层数、归档路径。'),
-        h('div', { style: h2 }, '默认配置'),
-        h('div', { style: item }, '归档保留 14 天（懒清理）· 要求 overview 含 Lost Detail 节 · 返回内容脱敏 · 内联取回上限 12000 字'),
-        h('div', { style: h2 }, '归档位置'),
-        h('div', { style: item }, 'DSH_COMPACT_ARCHIVE_DIR 环境变量，否则 <DSH profile 目录>/compact-archive/，再否则 ~/.dsh-compact-archive/'),
-        h('div', { style: h2 }, '说明'),
-        h('div', { style: item, color: 'var(--dsw-alias-label-secondary)' }, '不顶掉 ctx.compaction：自动压缩、/compact、溢出恢复照旧。压缩后原文归档可随时 extract_floors 取回。'),
-      )
-    }
-
     return {
       inject: ['slots'],
       apply(ctx) {
         ctx.slots.inject('conversation.session.panel.section', () => ctx.slots.register({
           name: 'conversation.session.panel.section', id: 'dsh-compact-tool', order: 20, label: () => '上下文压缩',
         }, CompactCard))
-        ctx.slots.inject('settings.section', () => ctx.slots.register({
-          name: 'settings.section', id: 'dsh-compact-tool', order: 70, label: () => '自主压缩工具',
-        }, SettingsPage))
       },
     }
   },
