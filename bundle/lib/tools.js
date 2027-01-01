@@ -91,7 +91,7 @@ export function createTools(ctx, cfg) {
 
   const compressTool = {
     name: 'compress_context',
-    description: '把较早的对话楼层压缩成带楼层索引的摘要，并落成 DSH 原生 checkpoint（释放上下文）。两步式：① 第一次只传 through_floor（不写入）→ 返回压缩规范 guide 与第 1..N 层清单；② 按规范写好 overview 与逐层 floor_notes 后，带上它们再调一次才写入。原文会归档到文件，可撤回、可按楼层取回。触发权在梦新：他说压才压。',
+    description: '把较早的对话楼层压缩成带楼层索引的摘要，并落成 DSH 原生 checkpoint（释放上下文）。两步式：① 第一次只传 through_floor（不写入）→ 返回压缩规范 guide 与第 1..N 层清单；② 按规范写好 overview 与逐层 floor_notes 后，带上它们再调一次才写入。原文会归档到文件，可撤回、可按楼层取回。',
     parameters: {
       type: 'object',
       properties: {
