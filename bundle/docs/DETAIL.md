@@ -15,4 +15,4 @@
 - 不顶掉 `ctx.compaction`：自动压缩、`/compact`、溢出恢复照旧。
 - 归档目录默认在 `<DSH profile 目录>/compact-archive/`（没有 profile 环境变量时用 `~/.dsh-compact-archive`）。
 - 压缩事务（compaction/start → compaction/summary → checkpoint user/message(replace) → compaction/end）由插件自实现，不依赖深导入 `@deepseek-ai/dsh-compaction-basic`。
-- 设置页只有说明文字，配置项写死在默认值里（archiveDir / 保留 14 天 / 脱敏 / 内联上限 12000）。
+- 没有设置页；配置项写死在默认值里（archiveDir / 保留 14 天 / 脱敏 / 内联上限 12000）。
