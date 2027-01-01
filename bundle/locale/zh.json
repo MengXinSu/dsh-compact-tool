@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "自主压缩工具",
+    "description": "模型自主压缩上下文：compress_context 两步式写入原生 checkpoint；支持撤回（分叉式）、按楼层取回原文、查看状态。",
+    "detail": "docs/DETAIL.md"
+  }
+}
