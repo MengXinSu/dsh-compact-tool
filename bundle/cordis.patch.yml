@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-compact-tool
+      name: '@local/dsh-compact-tool'
